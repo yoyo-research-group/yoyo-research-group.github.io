@@ -10,8 +10,8 @@ window.SITE = {
   name: "YoYo Research Group",
   tagline: "NLP & LLMs",
   hf: "https://huggingface.co/yoyo-research-group",
-  // TODO: add a contact email if the group has one, e.g. contact: "yoyo@example.org"
-  contact: null,
+  // Shown in the footer and on the People page for collaboration enquiries.
+  contact: "yoyoresearchgroup@gmail.com",
 
   about:
     "We study how large language and multimodal models behave across languages, cultures and communities that mainstream benchmarks tend to miss. Our work spans social bias and fairness, evaluation of LLMs for Persian and the wider Iranian language family, speech technology for low-resource languages, and accessible, human-centred AI. We release our datasets and models openly on Hugging Face.",
