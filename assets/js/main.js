@@ -1,0 +1,271 @@
+/* YoYo Research Group — renders every page from window.SITE (assets/js/data.js). */
+(function () {
+  "use strict";
+  var S = window.SITE;
+  var page = document.body.getAttribute("data-page");
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function $(id) { return document.getElementById(id); }
+  function pubById(id) { for (var i = 0; i < S.publications.length; i++) if (S.publications[i].id === id) return S.publications[i]; return null; }
+  function fmtMonth(ym) {
+    var p = ym.split("-");
+    var m = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][parseInt(p[1], 10) - 1];
+    return m + " " + p[0];
+  }
+  function ext(url) { return /^https?:/.test(url) ? ' target="_blank" rel="noopener"' : ""; }
+
+  var ICONS = {
+    scale: '<path d="M12 3v18M5 7h14M7 7l-3 7a3 3 0 0 0 6 0L7 7Zm10 0-3 7a3 3 0 0 0 6 0l-3-7ZM8 21h8"/>',
+    chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+    wave: '<path d="M2 12h2M6 8v8M10 5v14M14 9v6M18 7v10M22 12h-2"/>',
+    people: '<circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.2A5 5 0 0 1 21 19"/>',
+  };
+  function icon(name) {
+    return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[name] || "") + "</svg>";
+  }
+
+  /* ---------- Theme (light / dark / auto) ---------- */
+  function getTheme() { try { return localStorage.getItem("yoyo-theme"); } catch (e) { return null; } }
+  function setTheme(t) {
+    if (t) document.documentElement.setAttribute("data-theme", t);
+    else document.documentElement.removeAttribute("data-theme");
+    try { t ? localStorage.setItem("yoyo-theme", t) : localStorage.removeItem("yoyo-theme"); } catch (e) {}
+  }
+  var saved = getTheme();
+  if (saved) setTheme(saved);
+
+  /* ---------- Shared header and footer ---------- */
+  var NAV = [
+    ["home", "index.html", "Home"],
+    ["research", "index.html#research", "Research"],
+    ["publications", "publications.html", "Publications"],
+    ["resources", "resources.html", "Datasets & Models"],
+    ["people", "people.html", "People"],
+  ];
+  var header = document.createElement("header");
+  header.className = "site-header";
+  header.innerHTML =
+    '<div class="wrap"><a class="brand" href="index.html"><img src="assets/img/logo.webp" alt="" width="36" height="36">' + esc(S.name) + "</a>" +
+    '<nav class="nav" aria-label="Main">' +
+    NAV.map(function (n) {
+      return '<a href="' + n[1] + '"' + (n[0] === page ? ' class="active" aria-current="page"' : "") + ">" + n[2] + "</a>";
+    }).join("") +
+    "</nav></div>";
+  document.body.insertBefore(header, document.body.firstChild);
+
+  var footer = document.createElement("footer");
+  footer.className = "site-footer";
+  footer.innerHTML =
+    '<div class="wrap"><div>© ' + new Date().getFullYear() + " " + esc(S.name) + "</div>" +
+    '<nav><a href="' + S.hf + '" target="_blank" rel="noopener">Hugging Face</a>' +
+    (S.contact ? '<a href="mailto:' + esc(S.contact) + '">Contact</a>' : "") +
+    '<button class="theme-toggle" type="button" id="themeToggle"></button></nav></div>';
+  document.body.appendChild(footer);
+  var tt = $("themeToggle");
+  function labelTheme() {
+    var t = getTheme();
+    tt.textContent = t === "dark" ? "Theme: dark" : t === "light" ? "Theme: light" : "Theme: auto";
+  }
+  tt.addEventListener("click", function () {
+    var t = getTheme();
+    setTheme(t === null ? "dark" : t === "dark" ? "light" : null);
+    labelTheme();
+  });
+  labelTheme();
+
+  /* ---------- Publications ---------- */
+  var memberShorts = S.people.map(function (p) { return p.short; });
+  function authorsHTML(p) {
+    var parts = p.authors.map(function (a) {
+      var clean = a.replace(/\*$/, "");
+      var star = a !== clean ? "*" : "";
+      if (memberShorts.indexOf(clean) !== -1) return '<span class="me">' + esc(clean) + "</span>" + star;
+      return esc(clean) + star;
+    });
+    return parts.join(", ") + (p.authorNote ? ' <span class="note">(' + esc(p.authorNote) + ")</span>" : "");
+  }
+  function pubHTML(p) {
+    var links = Object.keys(p.links || {}).map(function (k) {
+      return '<a href="' + esc(p.links[k]) + '"' + ext(p.links[k]) + ">" + esc(k) + "</a>";
+    });
+    if (!p.links || (!p.links.arXiv && !p.links.PDF)) {
+      links.push('<a href="https://scholar.google.com/scholar?q=' + encodeURIComponent('"' + p.title + '"') + '" target="_blank" rel="noopener">Scholar</a>');
+    }
+    var tags = (p.topics || []).map(function (t) { return S.topics[t]; }).filter(Boolean).join(" · ");
+    return (
+      '<li class="pub" id="' + esc(p.id) + '">' +
+      '<div class="badge">' + esc(p.badge) + "</div><div>" +
+      '<div class="pub-title">' + esc(p.title) + "</div>" +
+      '<div class="pub-authors">' + authorsHTML(p) + "</div>" +
+      (p.venue ? '<div class="pub-venue">' + esc(p.venue) + (p.venue.indexOf(String(p.year)) === -1 && !/20\d\d/.test(p.venue) ? ", " + p.year : "") + "</div>" : '<div class="pub-venue">' + p.year + "</div>") +
+      '<div class="pub-links">' + links.join("") + (tags ? '<span class="tag">' + esc(tags) + "</span>" : "") + "</div>" +
+      "</div></li>"
+    );
+  }
+
+  /* ---------- Home ---------- */
+  if (page === "home") {
+    $("about").textContent = S.about;
+    $("stats").innerHTML = [
+      [S.publications.length, "publications"],
+      [S.datasets.length, "open datasets"],
+      [S.models.length, "released models"],
+      [S.people.length, "core members"],
+    ].map(function (s) { return '<div class="stat"><b>' + s[0] + "</b><span>" + s[1] + "</span></div>"; }).join("");
+
+    $("themes").innerHTML = S.themes.map(function (t) {
+      return (
+        '<article class="theme"><div class="theme-icon">' + icon(t.icon) + "</div>" +
+        "<h3>" + esc(t.title) + "</h3><p>" + esc(t.text) + "</p><ul>" +
+        t.pubs.map(function (id) {
+          var p = pubById(id);
+          if (!p) return "";
+          var short = p.title.split(":")[0];
+          if (short.length > 60) short = short.slice(0, 57) + "…";
+          return '<li><a href="publications.html#' + p.id + '">' + esc(short) + "</a> <span class=\"tag\">" + esc(p.badge) + "</span></li>";
+        }).join("") +
+        "</ul></article>"
+      );
+    }).join("");
+
+    var NEWS_SHOWN = 6;
+    function renderNews(all) {
+      var items = all ? S.news : S.news.slice(0, NEWS_SHOWN);
+      $("news").innerHTML = items.map(function (n) {
+        return '<li><time datetime="' + n.date + '">' + fmtMonth(n.date) + "</time><div>" + n.text + "</div></li>";
+      }).join("");
+    }
+    renderNews(false);
+    var more = $("newsMore");
+    if (S.news.length <= NEWS_SHOWN) more.hidden = true;
+    more.addEventListener("click", function () {
+      var open = more.getAttribute("aria-expanded") === "true";
+      renderNews(!open);
+      more.setAttribute("aria-expanded", String(!open));
+      more.textContent = open ? "Show all news" : "Show less";
+    });
+
+    var selected = ["symphony", "azb", "subtle", "pbbq"];
+    $("selected").innerHTML = selected.map(pubById).filter(Boolean).map(pubHTML).join("");
+  }
+
+  /* ---------- Publications page ---------- */
+  if (page === "publications") {
+    var active = "all";
+    var q = "";
+    var chipKeys = ["all"].concat(Object.keys(S.topics));
+    $("chips").innerHTML = chipKeys.map(function (k) {
+      return '<button type="button" class="chip" data-topic="' + k + '" aria-pressed="' + (k === "all") + '">' + (k === "all" ? "All" : esc(S.topics[k])) + "</button>";
+    }).join("");
+
+    function render() {
+      var list = S.publications.filter(function (p) {
+        if (active !== "all" && p.topics.indexOf(active) === -1) return false;
+        if (!q) return true;
+        var hay = (p.title + " " + p.authors.join(" ") + " " + p.venue + " " + p.badge + " " + p.year).toLowerCase();
+        return hay.indexOf(q) !== -1;
+      });
+      if (!list.length) { $("pubList").innerHTML = '<p class="empty">No publications match.</p>'; return; }
+      var years = [];
+      list.forEach(function (p) { if (years.indexOf(p.year) === -1) years.push(p.year); });
+      years.sort(function (a, b) { return b - a; });
+      $("pubList").innerHTML = years.map(function (y) {
+        return '<h2 class="year-head">' + y + '</h2><ol class="pubs">' +
+          list.filter(function (p) { return p.year === y; }).map(pubHTML).join("") + "</ol>";
+      }).join("");
+      $("count").textContent = list.length + " of " + S.publications.length;
+    }
+    $("chips").addEventListener("click", function (e) {
+      var b = e.target.closest(".chip");
+      if (!b) return;
+      active = b.getAttribute("data-topic");
+      Array.prototype.forEach.call(document.querySelectorAll(".chip"), function (c) {
+        c.setAttribute("aria-pressed", String(c === b));
+      });
+      render();
+    });
+    $("search").addEventListener("input", function (e) { q = e.target.value.trim().toLowerCase(); render(); });
+    render();
+    if (location.hash) {
+      var el = document.querySelector(location.hash);
+      if (el) { el.scrollIntoView(); el.style.background = "var(--accent-soft)"; el.style.borderRadius = "8px"; }
+    }
+  }
+
+  /* ---------- Resources page ---------- */
+  if (page === "resources") {
+    function renderDatasets() {
+      $("datasets").innerHTML = S.datasets.map(function (d) {
+        var url = S.hf.replace("huggingface.co/", "huggingface.co/datasets/") + "/" + d.id;
+        var p = d.paper ? pubById(d.paper) : null;
+        return (
+          '<article class="card"><h3><a href="' + url + '" target="_blank" rel="noopener">' + esc(d.name) + "</a></h3>" +
+          "<p>" + esc(d.desc) + "</p>" +
+          '<div class="facts">' + d.facts.map(function (f) { return "<span>" + esc(f) + "</span>"; }).join("") + "</div>" +
+          '<div class="card-foot"><span>' + (p ? 'Paper: <a href="publications.html#' + p.id + '">' + esc(p.badge) + "</a>" : "Dataset release") + "</span>" +
+          '<span class="stats-inline"><span title="Downloads, last 30 days">↓ ' + d.downloads.toLocaleString() + '</span><span title="Likes">♥ ' + d.likes + "</span></span></div></article>"
+        );
+      }).join("");
+    }
+    function renderModels() {
+      $("modelRows").innerHTML = S.models.map(function (m) {
+        var url = S.hf + "/" + m.id;
+        return "<tr><td><a href=\"" + url + '" target="_blank" rel="noopener"><code>' + esc(m.id) + "</code></a></td><td>" + esc(m.base) + "</td><td>" + esc(m.variant) + '</td><td class="num">' + m.downloads + "</td></tr>";
+      }).join("");
+    }
+    renderDatasets();
+    renderModels();
+
+    // Refresh counts live from the Hugging Face API; the numbers in data.js are the fallback.
+    function refresh(kind, arr) {
+      return fetch("https://huggingface.co/api/" + kind + "?author=yoyo-research-group&limit=100")
+        .then(function (r) { return r.ok ? r.json() : []; })
+        .then(function (rows) {
+          rows.forEach(function (row) {
+            var id = row.id.split("/")[1];
+            arr.forEach(function (x) {
+              if (x.id === id) { x.downloads = row.downloads || 0; if ("likes" in x) x.likes = row.likes || 0; }
+            });
+          });
+        });
+    }
+    Promise.all([refresh("datasets", S.datasets), refresh("models", S.models)])
+      .then(function () { renderDatasets(); renderModels(); $("liveNote").textContent = "Download counts (last 30 days) are fetched live from Hugging Face."; })
+      .catch(function () {});
+  }
+
+  /* ---------- People page ---------- */
+  if (page === "people") {
+    $("people").innerHTML = S.people.map(function (p) {
+      return (
+        '<article class="person"><img src="' + esc(p.img) + '" alt="Photo of ' + esc(p.name) + '" width="104" height="104">' +
+        "<div><h3>" + esc(p.name) + '</h3><div class="aff">' + esc(p.affiliation) + "</div>" +
+        '<div class="interests">' + p.interests.map(function (i) { return "<span>" + esc(i) + "</span>"; }).join("") + "</div>" +
+        '<div class="plinks">' + Object.keys(p.links).map(function (k) {
+          return '<a href="' + esc(p.links[k]) + '" target="_blank" rel="noopener">' + esc(k) + "</a>";
+        }).join("") +
+        '<a href="publications.html?author=' + encodeURIComponent(p.short) + '" data-author="' + esc(p.short) + '">Publications</a></div></div></article>'
+      );
+    }).join("");
+    $("collab").innerHTML = S.collaborators.map(function (c) {
+      return "<li>" + esc(c[0]) + (c[1] ? " <span>· " + esc(c[1]) + "</span>" : "") + "</li>";
+    }).join("");
+    $("join").innerHTML = S.contact
+      ? 'Interested in collaborating? Email us at <a href="mailto:' + esc(S.contact) + '">' + esc(S.contact) + "</a>."
+      : 'Interested in collaborating or using our resources? Reach us through our <a href="' + S.hf + '" target="_blank" rel="noopener">Hugging Face organization</a>.';
+  }
+
+  /* Publications page: ?author= pre-fills the search box */
+  if (page === "publications") {
+    var m = location.search.match(/[?&]author=([^&]+)/);
+    if (m) {
+      var s = $("search");
+      s.value = decodeURIComponent(m[1]);
+      s.dispatchEvent(new Event("input"));
+    }
+  }
+})();

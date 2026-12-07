@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Datasets & Models · YoYo Research Group</title>
+<meta name="description" content="YoYo Research Group works on NLP and large language models: bias and fairness, evaluation for Persian and Iranic languages, low-resource speech, and accessible AI.">
+<meta property="og:title" content="Datasets & Models · YoYo Research Group">
+<meta property="og:description" content="YoYo Research Group works on NLP and large language models: bias and fairness, evaluation for Persian and Iranic languages, low-resource speech, and accessible AI.">
+<meta property="og:image" content="assets/img/logo.webp">
+<link rel="icon" href="assets/img/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>try{var t=localStorage.getItem("yoyo-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body data-page="resources">
+<main>
+<div class="wrap">
+  <div class="page-title">
+    <h1>Datasets &amp; Models</h1>
+    <p>Everything we release is open on <a href="https://huggingface.co/yoyo-research-group" target="_blank" rel="noopener">Hugging Face</a>. Please cite the accompanying paper when you use a resource.</p>
+  </div>
+  <section class="block" style="padding-top:32px">
+    <div class="section-head"><h2>Datasets</h2></div>
+    <div class="cards" id="datasets"></div>
+  </section>
+  <section class="block" id="models">
+    <div class="section-head"><h2>South Azerbaijani speech recognition models</h2></div>
+    <p style="margin-top:-8px;color:var(--muted)">Whisper checkpoints fine-tuned for South Azerbaijani (<code>azb</code>) with Arabic-script output, released with our <a href="publications.html#azb">Interspeech 2026 paper</a>. Variants differ in model size and training configuration; see each model card for details and reported WER/CER.</p>
+    <div class="table-wrap" style="margin-top:20px">
+      <table>
+        <thead><tr><th>Model</th><th>Base</th><th>Variant</th><th class="num">Downloads</th></tr></thead>
+        <tbody id="modelRows"></tbody>
+      </table>
+    </div>
+    <p class="note-small" id="liveNote">Download counts (last 30 days) as of December 2026.</p>
+    <pre><code>from transformers import pipeline
+
+asr = pipeline("automatic-speech-recognition",
+               model="yoyo-research-group/whisper-small-azb")
+print(asr("sample.wav")["text"])</code></pre>
+  </section>
+</div>
+</main>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
