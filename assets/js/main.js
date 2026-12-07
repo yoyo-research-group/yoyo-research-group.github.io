@@ -2,6 +2,7 @@
 (function () {
   "use strict";
   var S = window.SITE;
+  S.collaborations = S.collaborations || [];
   var page = document.body.getAttribute("data-page");
 
   function esc(s) {

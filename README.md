@@ -11,6 +11,16 @@ All content lives in `assets/js/data.js`: publications, news, people, collaborat
 - Set `contact` to an email address to show a Contact link in the footer and on the People page.
 - Download counts on the Datasets & Models page are fetched live from the Hugging Face API. The numbers in `data.js` are only shown if that request fails.
 
+## Publishing changes
+
+After editing, run:
+
+```bash
+./publish.sh "Describe your change"
+```
+
+It stamps the CSS and JavaScript links with a version tag, so visitors' browsers load the new files instead of cached ones. Then it commits and pushes. The live site updates about a minute later.
+
 ## Preview locally
 
 ```bash
