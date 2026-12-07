@@ -9,7 +9,7 @@ All content lives in `assets/js/data.js`: publications, news, people, collaborat
 - Group members' names (the `short` field under `people`) are underlined automatically in author lists.
 - Add `*` after an author name to mark equal contribution.
 - Set `contact` to an email address to show a Contact link in the footer and on the People page.
-- Download counts on the Datasets & Models page are fetched live from the Hugging Face API. The numbers in `data.js` are only shown if that request fails.
+- All-time download counts on the Datasets & Models page are fetched live from the Hugging Face API. The numbers in `data.js` are only shown if that request fails.
 
 ## Publishing changes
 

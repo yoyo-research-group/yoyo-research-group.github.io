@@ -223,7 +223,7 @@
           "<p>" + esc(d.desc) + "</p>" +
           '<div class="facts">' + d.facts.map(function (f) { return "<span>" + esc(f) + "</span>"; }).join("") + "</div>" +
           '<div class="card-foot"><span>' + (p ? 'Paper: <a href="publications.html#' + p.id + '">' + esc(p.badge) + "</a>" : "Dataset release") + "</span>" +
-          '<span class="stats-inline"><span title="Downloads, last 30 days">↓ ' + d.downloads.toLocaleString() + '</span><span title="Likes">♥ ' + d.likes + "</span></span></div></article>"
+          '<span class="stats-inline"><span title="All-time downloads">↓ ' + d.downloads.toLocaleString() + '</span><span title="Likes">♥ ' + d.likes + "</span></span></div></article>"
         );
       }).join("");
     }
@@ -246,7 +246,7 @@
               '<article class="card"><h3><a href="' + url + '" target="_blank" rel="noopener">' + esc(d.name) + "</a></h3>" +
               "<p>" + esc(d.desc) + "</p>" +
               '<div class="card-foot"><span>Paper: <a href="publications.html#court">COLING WS</a> · Hosted by ' + esc(c.short) + "</span>" +
-              '<span class="stats-inline"><span title="Downloads, last 30 days">↓ ' + d.downloads.toLocaleString() + '</span><span title="Likes">♥ ' + d.likes + "</span></span></div></article>"
+              '<span class="stats-inline"><span title="All-time downloads">↓ ' + d.downloads.toLocaleString() + '</span><span title="Likes">♥ ' + d.likes + "</span></span></div></article>"
             );
           }).join("") +
           "</div></section>"
@@ -260,13 +260,13 @@
 
     // Refresh counts live from the Hugging Face API; the numbers in data.js are the fallback.
     function refresh(kind, arr, author) {
-      return fetch("https://huggingface.co/api/" + kind + "?author=" + (author || "yoyo-research-group") + "&limit=100")
+      return fetch("https://huggingface.co/api/" + kind + "?author=" + (author || "yoyo-research-group") + "&limit=100&expand%5B%5D=downloadsAllTime&expand%5B%5D=likes")
         .then(function (r) { return r.ok ? r.json() : []; })
         .then(function (rows) {
           rows.forEach(function (row) {
             var id = row.id.split("/")[1];
             arr.forEach(function (x) {
-              if (x.id === id) { x.downloads = row.downloads || 0; if ("likes" in x) x.likes = row.likes || 0; }
+              if (x.id === id) { x.downloads = row.downloadsAllTime || 0; if ("likes" in x) x.likes = row.likes || 0; }
             });
           });
         });
@@ -275,7 +275,7 @@
       S.collaborations.map(function (c) { return refresh("datasets", c.datasets, c.short); })
     );
     Promise.all(jobs)
-      .then(function () { renderDatasets(); renderModels(); renderCollabs(); $("liveNote").textContent = "Download counts (last 30 days) are fetched live from Hugging Face."; })
+      .then(function () { renderDatasets(); renderModels(); renderCollabs(); $("liveNote").textContent = "All-time download counts are fetched live from Hugging Face."; })
       .catch(function () {});
   }
 
