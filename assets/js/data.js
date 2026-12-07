@@ -60,7 +60,7 @@ window.SITE = {
       name: "Farhan Farsi",
       short: "F. Farsi",
       img: "assets/img/farhan-farsi.webp",
-      affiliation: "Computer Engineering Department, Amirkabir University of Technology",
+      affiliation: "Amirkabir University of Technology",
       interests: ["Natural Language Processing", "LLMs", "VLMs", "Generative AI", "Speech Processing"],
       links: { "Hugging Face": "https://huggingface.co/FarhanFarsi" },
     },
@@ -75,10 +75,10 @@ window.SITE = {
     ["Tara Azin", "MIT"],
     ["Sadra Sabouri", "University of Southern California"],
     ["Romina Etezadi", "University of Ottawa"],
-    ["Amir H. Payberah", ""],
-    ["Mehrnoush Shamsfard", ""],
-    ["Mohammad Heydari Rad", ""],
-    ["Kian Kashfipour", ""],
+    ["Amir H. Payberah", "KTH Royal Institute of Technology"],
+    ["Mehrnoush Shamsfard", "Shahid Beheshti University"],
+    ["Mohammad Heydari Rad", "University of Warwick"],
+    ["Kian Kashfipour", "Politecnico di Milano"],
   ],
 
   topics: {
