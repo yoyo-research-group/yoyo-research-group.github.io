@@ -92,7 +92,7 @@
     var links = Object.keys(p.links || {}).map(function (k) {
       return '<a href="' + esc(p.links[k]) + '"' + ext(p.links[k]) + ">" + esc(k) + "</a>";
     });
-    if (!p.links || (!p.links.arXiv && !p.links.PDF)) {
+    if (!p.links || (!p.links.arXiv && !p.links.PDF && !p.links.Paper)) {
       links.push('<a href="https://scholar.google.com/scholar?q=' + encodeURIComponent('"' + p.title + '"') + '" target="_blank" rel="noopener">Scholar</a>');
     }
     var tags = (p.topics || []).map(function (t) { return S.topics[t]; }).filter(Boolean).join(" · ");
@@ -104,6 +104,21 @@
       (p.venue ? '<div class="pub-venue">' + esc(p.venue) + (p.venue.indexOf(String(p.year)) === -1 && !/20\d\d/.test(p.venue) ? ", " + p.year : "") + "</div>" : '<div class="pub-venue">' + p.year + "</div>") +
       '<div class="pub-links">' + links.join("") + (tags ? '<span class="tag">' + esc(tags) + "</span>" : "") + "</div>" +
       "</div></li>"
+    );
+  }
+
+  /* ---------- Collaborating labs ---------- */
+  function labHTML(c, withResourcesLink) {
+    var papers = c.pubs.map(pubById).filter(Boolean).map(function (p) {
+      return '<a href="publications.html#' + p.id + '">' + esc(p.title.split(":")[0]) + "</a>";
+    }).join(", ");
+    return (
+      '<article class="lab"><img src="' + esc(c.logo) + '" alt="' + esc(c.short) + ' logo" width="72" height="72">' +
+      "<div><h3>" + esc(c.name) + "</h3><p>" + esc(c.text) + "</p>" +
+      '<div class="plinks"><a href="' + esc(c.hf) + '" target="_blank" rel="noopener">' + esc(c.short) + " on Hugging Face</a>" +
+      (withResourcesLink ? '<a href="resources.html#' + esc(c.id) + '">Shared datasets</a>' : "") +
+      "</div>" + (papers && withResourcesLink ? '<div class="lab-papers">Joint papers: ' + papers + "</div>" : "") +
+      "</div></article>"
     );
   }
 
@@ -217,12 +232,34 @@
         return "<tr><td><a href=\"" + url + '" target="_blank" rel="noopener"><code>' + esc(m.id) + "</code></a></td><td>" + esc(m.base) + "</td><td>" + esc(m.variant) + '</td><td class="num">' + m.downloads + "</td></tr>";
       }).join("");
     }
+    function renderCollabs() {
+      $("collabs").innerHTML = S.collaborations.map(function (c) {
+        return (
+          '<section class="block" id="' + esc(c.id) + '">' +
+          '<div class="section-head"><h2>In collaboration with ' + esc(c.short) + "</h2></div>" +
+          labHTML(c, false) +
+          '<div class="cards" style="margin-top:20px">' +
+          c.datasets.map(function (d) {
+            var url = c.hf.replace("huggingface.co/", "huggingface.co/datasets/") + "/" + d.id;
+            return (
+              '<article class="card"><h3><a href="' + url + '" target="_blank" rel="noopener">' + esc(d.name) + "</a></h3>" +
+              "<p>" + esc(d.desc) + "</p>" +
+              '<div class="card-foot"><span>Paper: <a href="publications.html#court">COLING WS</a> · Hosted by ' + esc(c.short) + "</span>" +
+              '<span class="stats-inline"><span title="Downloads, last 30 days">↓ ' + d.downloads.toLocaleString() + '</span><span title="Likes">♥ ' + d.likes + "</span></span></div></article>"
+            );
+          }).join("") +
+          "</div></section>"
+        );
+      }).join("");
+    }
     renderDatasets();
     renderModels();
+    renderCollabs();
+    if (location.hash) { var target = document.querySelector(location.hash); if (target) target.scrollIntoView(); }
 
     // Refresh counts live from the Hugging Face API; the numbers in data.js are the fallback.
-    function refresh(kind, arr) {
-      return fetch("https://huggingface.co/api/" + kind + "?author=yoyo-research-group&limit=100")
+    function refresh(kind, arr, author) {
+      return fetch("https://huggingface.co/api/" + kind + "?author=" + (author || "yoyo-research-group") + "&limit=100")
         .then(function (r) { return r.ok ? r.json() : []; })
         .then(function (rows) {
           rows.forEach(function (row) {
@@ -233,8 +270,11 @@
           });
         });
     }
-    Promise.all([refresh("datasets", S.datasets), refresh("models", S.models)])
-      .then(function () { renderDatasets(); renderModels(); $("liveNote").textContent = "Download counts (last 30 days) are fetched live from Hugging Face."; })
+    var jobs = [refresh("datasets", S.datasets), refresh("models", S.models)].concat(
+      S.collaborations.map(function (c) { return refresh("datasets", c.datasets, c.short); })
+    );
+    Promise.all(jobs)
+      .then(function () { renderDatasets(); renderModels(); renderCollabs(); $("liveNote").textContent = "Download counts (last 30 days) are fetched live from Hugging Face."; })
       .catch(function () {});
   }
 
@@ -251,6 +291,7 @@
         '<a href="publications.html?author=' + encodeURIComponent(p.short) + '" data-author="' + esc(p.short) + '">Publications</a></div></div></article>'
       );
     }).join("");
+    $("labs").innerHTML = S.collaborations.map(function (c) { return labHTML(c, true); }).join("");
     $("collab").innerHTML = S.collaborators.map(function (c) {
       return "<li>" + esc(c[0]) + (c[1] ? " <span>· " + esc(c[1]) + "</span>" : "") + "</li>";
     }).join("");
