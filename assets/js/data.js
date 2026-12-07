@@ -325,6 +325,7 @@ window.SITE = {
     { id: "whisper-small-az-azb", base: "Whisper Small", variant: "az → azb", downloads: 49 },
     { id: "whisper-small-fa-azb", base: "Whisper Small", variant: "fa → azb", downloads: 49 },
     { id: "whisper-small-tr-azb", base: "Whisper Small", variant: "tr → azb", downloads: 49 },
+    { id: "mms_azb", repo: "shayanbali/mms_azb", base: "MMS-1B-All (wav2vec2, CTC)", variant: "azb", downloads: 631 },
   ],
 
   news: [

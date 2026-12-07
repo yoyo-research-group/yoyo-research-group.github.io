@@ -229,8 +229,8 @@
     }
     function renderModels() {
       $("modelRows").innerHTML = S.models.map(function (m) {
-        var url = S.hf + "/" + m.id;
-        return "<tr><td><a href=\"" + url + '" target="_blank" rel="noopener"><code>' + esc(m.id) + "</code></a></td><td>" + esc(m.base) + "</td><td>" + esc(m.variant) + '</td><td class="num">' + m.downloads + "</td></tr>";
+        var url = m.repo ? "https://huggingface.co/" + m.repo : S.hf + "/" + m.id;
+        return "<tr><td><a href=\"" + url + '" target="_blank" rel="noopener"><code>' + esc(m.repo || m.id) + "</code></a></td><td>" + esc(m.base) + "</td><td>" + esc(m.variant) + '</td><td class="num">' + m.downloads + "</td></tr>";
       }).join("");
     }
     function renderCollabs() {
@@ -260,20 +260,26 @@
 
     // Refresh counts live from the Hugging Face API; the numbers in data.js are the fallback.
     function refresh(kind, arr, author) {
-      return fetch("https://huggingface.co/api/" + kind + "?author=" + (author || "yoyo-research-group") + "&limit=100&expand%5B%5D=downloadsAllTime&expand%5B%5D=likes")
+      author = author || "yoyo-research-group";
+      return fetch("https://huggingface.co/api/" + kind + "?author=" + author + "&limit=100&expand%5B%5D=downloadsAllTime&expand%5B%5D=likes")
         .then(function (r) { return r.ok ? r.json() : []; })
         .then(function (rows) {
           rows.forEach(function (row) {
-            var id = row.id.split("/")[1];
             arr.forEach(function (x) {
-              if (x.id === id) { x.downloads = row.downloadsAllTime || 0; if ("likes" in x) x.likes = row.likes || 0; }
+              if ((x.repo || author + "/" + x.id) === row.id) { x.downloads = row.downloadsAllTime || 0; if ("likes" in x) x.likes = row.likes || 0; }
             });
           });
         });
     }
-    var jobs = [refresh("datasets", S.datasets), refresh("models", S.models)].concat(
-      S.collaborations.map(function (c) { return refresh("datasets", c.datasets, c.short); })
-    );
+    // Models hosted on other accounts (e.g. a member's own profile) are refreshed from that account.
+    var modelOwners = [];
+    S.models.forEach(function (m) {
+      var owner = m.repo && m.repo.split("/")[0];
+      if (owner && modelOwners.indexOf(owner) === -1) modelOwners.push(owner);
+    });
+    var jobs = [refresh("datasets", S.datasets), refresh("models", S.models)]
+      .concat(modelOwners.map(function (o) { return refresh("models", S.models, o); }))
+      .concat(S.collaborations.map(function (c) { return refresh("datasets", c.datasets, c.short); }));
     Promise.all(jobs)
       .then(function () { renderDatasets(); renderModels(); renderCollabs(); $("liveNote").textContent = "All-time download counts are fetched live from Hugging Face."; })
       .catch(function () {});
