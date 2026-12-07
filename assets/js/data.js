@@ -52,7 +52,7 @@ window.SITE = {
       name: "Shayan Bali",
       short: "S. Bali",
       img: "assets/img/shayan-bali.webp",
-      affiliation: "King's College London",
+      affiliation: "King's College London | Thomson Reuters",
       interests: ["LLMs", "Natural Language Processing", "Bias & Fairness", "Human-Centred AI"],
       links: { "Hugging Face": "https://huggingface.co/shayanbali" },
     },
