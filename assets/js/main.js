@@ -235,8 +235,9 @@
     }
     function renderTotals() {
       function sum(arr) { return arr.reduce(function (t, x) { return t + (x.downloads || 0); }, 0); }
+      var allDatasets = S.collaborations.reduce(function (all, c) { return all.concat(c.datasets); }, S.datasets);
       $("dlTotals").innerHTML = [
-        [sum(S.datasets), "dataset downloads", S.datasets.length + " datasets, all time"],
+        [sum(allDatasets), "dataset downloads", allDatasets.length + " datasets incl. collaborations, all time"],
         [sum(S.models), "model downloads", S.models.length + " models, all time"],
       ].map(function (t) {
         return '<div class="stat"><b>' + t[0].toLocaleString() + "</b><span>" + t[1] + '</span><span class="stat-sub">' + t[2] + "</span></div>";
