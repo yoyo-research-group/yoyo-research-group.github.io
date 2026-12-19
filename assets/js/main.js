@@ -233,6 +233,15 @@
         return "<tr><td><a href=\"" + url + '" target="_blank" rel="noopener"><code>' + esc(m.repo || m.id) + "</code></a></td><td>" + esc(m.base) + "</td><td>" + esc(m.variant) + '</td><td class="num">' + m.downloads + "</td></tr>";
       }).join("");
     }
+    function renderTotals() {
+      function sum(arr) { return arr.reduce(function (t, x) { return t + (x.downloads || 0); }, 0); }
+      $("dlTotals").innerHTML = [
+        [sum(S.datasets), "dataset downloads", S.datasets.length + " datasets, all time"],
+        [sum(S.models), "model downloads", S.models.length + " models, all time"],
+      ].map(function (t) {
+        return '<div class="stat"><b>' + t[0].toLocaleString() + "</b><span>" + t[1] + '</span><span class="stat-sub">' + t[2] + "</span></div>";
+      }).join("");
+    }
     function renderCollabs() {
       $("collabs").innerHTML = S.collaborations.map(function (c) {
         return (
@@ -256,6 +265,7 @@
     renderDatasets();
     renderModels();
     renderCollabs();
+    renderTotals();
     if (location.hash) { var target = document.querySelector(location.hash); if (target) target.scrollIntoView(); }
 
     // Refresh counts live from the Hugging Face API; the numbers in data.js are the fallback.
@@ -281,7 +291,7 @@
       .concat(modelOwners.map(function (o) { return refresh("models", S.models, o); }))
       .concat(S.collaborations.map(function (c) { return refresh("datasets", c.datasets, c.short); }));
     Promise.all(jobs)
-      .then(function () { renderDatasets(); renderModels(); renderCollabs(); $("liveNote").textContent = "All-time download counts are fetched live from Hugging Face."; })
+      .then(function () { renderDatasets(); renderModels(); renderCollabs(); renderTotals(); $("liveNote").textContent = "All-time download counts are fetched live from Hugging Face."; })
       .catch(function () {});
   }
 

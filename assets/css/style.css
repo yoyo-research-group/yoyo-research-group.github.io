@@ -105,6 +105,8 @@ h1, h2, h3 { font-family: var(--serif); line-height: 1.25; margin: 0; font-weigh
 .stats { display: flex; flex-wrap: wrap; gap: 36px; margin-top: 36px; }
 .stat b { display: block; font-family: var(--serif); font-size: 30px; font-weight: 600; color: var(--text); line-height: 1.1; }
 .stat span { font-size: 14px; color: var(--muted); }
+.stat .stat-sub { display: block; font-size: 12.5px; }
+.page-title .stats { margin-top: 24px; }
 
 /* Sections */
 section.block { padding: 48px 0; }
