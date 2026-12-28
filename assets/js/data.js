@@ -77,8 +77,15 @@ window.SITE = {
     ["Romina Etezadi", "University of Ottawa"],
     ["Prof. Amir H. Payberah", "KTH Royal Institute of Technology"],
     ["Prof. Mehrnoush Shamsfard", "Shahid Beheshti University"],
+    ["Dr. Behnam Bahrak", "Tehran Institute for Advanced Studies (TEIAS)"],
+    ["Dr. Sauleh Eetemadi", "University of Birmingham"],
+    ["Dr. Filip Bircanin", "King's College London"],
     ["Mohammad Heydari Rad", "University of Warwick"],
     ["Kian Kashfipour", "Politecnico di Milano"],
+    ["Alexandre Nevsky", "King's College London"],
+    ["Adel Khorramrouz", "Rutgers University"],
+    ["Jalil Nourmohammadi Khiarak", "Kartal OL Foundation"],
+    ["MohammadAli SadraeiJavaheri", "Part AI Research Center"],
   ],
 
   // Everyone we have published with, alphabetical by surname (Last Translation Benchmark's 300+ authors excluded).
