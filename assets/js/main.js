@@ -174,8 +174,11 @@
   /* ---------- Timeline page ---------- */
   if (page === "timeline") {
     var TYPES = { paper: "Paper", dataset: "Dataset", model: "Model", collaboration: "Collaboration", milestone: "Milestone" };
+    var LANES = [["paper", "Papers"], ["data", "Datasets & models"], ["mile", "Milestones"]];
+    var LANE_OF = { paper: "paper", dataset: "data", model: "data", collaboration: "mile", milestone: "mile" };
     var years = [];
-    (S.timeline || []).forEach(function (t) {
+    (S.timeline || []).forEach(function (t, i) {
+      t.i = i;
       var y = t.date.slice(0, 4);
       if (!years.length || years[years.length - 1].y !== y) years.push({ y: y, items: [] });
       years[years.length - 1].items.push(t);
@@ -186,13 +189,150 @@
           return list ? '<div class="' + cls + '">' + list.map(function (p) { return '<img src="' + esc(p[0]) + '" alt="' + esc(p[1]) + '" title="' + esc(p[1]) + '" width="64" height="64" loading="lazy">'; }).join("") + "</div>" : "";
         };
         var visual = t.img
-          ? '<a class="tl-fig" href="' + esc(t.url) + '"' + ext(t.url) + '><img src="' + esc(t.img) + '" alt="' + esc(t.alt || t.title) + '" loading="lazy"></a>'
+          ? '<button type="button" class="tl-fig" aria-label="Enlarge figure: ' + esc(t.alt || t.title) + '"><img src="' + esc(t.img) + '" alt="' + esc(t.alt || t.title) + '" loading="lazy"></button>'
           : pics(t.photos, "tl-photos") + pics(t.logos, "tl-logos");
-        return '<li class="tl-' + esc(t.type) + (visual ? " has-visual" : "") + '"><div class="tl-body"><div class="tl-meta"><time datetime="' + t.date + '">' + fmtMonth(t.date) + "</time><span>" + TYPES[t.type] + (t.upcoming ? " · Forthcoming" : "") + "</span></div>" +
+        return '<li id="tl-' + t.i + '" data-lane="' + LANE_OF[t.type] + '" class="lane-' + LANE_OF[t.type] + " tl-" + esc(t.type) + (visual ? " has-visual" : "") + '"><div class="tl-body"><div class="tl-meta"><time datetime="' + t.date + '">' + fmtMonth(t.date) + "</time><span>" + TYPES[t.type] + (t.upcoming ? " · Forthcoming" : "") + "</span></div>" +
           "<h3>" + (t.url ? '<a href="' + esc(t.url) + '"' + ext(t.url) + ">" + esc(t.title) + "</a>" : esc(t.title)) + "</h3>" +
           (t.text ? "<p>" + esc(t.text) + "</p>" : "") + "</div>" + visual + "</li>";
       }).join("") + "</ol></section>";
     }).join("");
+    setupTimeline(LANES, LANE_OF, TYPES);
+  }
+
+  /* Interactive layer: filters, clickable map, scroll effects, enlarged figures */
+  function setupTimeline(LANES, LANE_OF, TYPES) {
+    var items = S.timeline, map = $("tlMap"), lane = "all";
+    var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var entries = [].slice.call(document.querySelectorAll(".tl li"));
+
+    /* Map: one dot per entry, by month, in three lanes */
+    map.innerHTML = '<div class="tl-plot"></div><div class="tl-tip" hidden><b></b><span></span></div><figcaption>Each point is an entry. Select one to jump to it.</figcaption>';
+    var plot = map.firstChild, tip = map.children[1], dots = [], hot = null;
+    function months(d) { return +d.slice(0, 4) * 12 + +d.slice(5, 7) - 1; }
+    var all = items.map(function (t) { return months(t.date); });
+    var lo = Math.min.apply(null, all), hi = Math.max.apply(null, all);
+
+    function draw(animate) {
+      var W = plot.clientWidth, r = W < 560 ? 5 : 7, pad = r + 4, H = 62, base = 44, bottom = LANES.length * H + 4;
+      var x = function (m) { return pad + (m - lo) / (hi - lo) * (W - 2 * pad); };
+      var svg = '<svg width="' + W + '" height="' + (bottom + 24) + '" role="group" aria-label="Map of timeline entries by date">';
+      for (var y = Math.ceil(lo / 12); y * 12 <= hi; y++) {
+        svg += '<line class="grid" x1="' + x(y * 12) + '" x2="' + x(y * 12) + '" y1="0" y2="' + bottom + '"/><text class="year" text-anchor="middle" x="' + x(y * 12) + '" y="' + (bottom + 18) + '">' + y + "</text>";
+      }
+      LANES.forEach(function (l, i) {
+        svg += '<line class="rail" x1="0" x2="' + W + '" y1="' + (i * H + base) + '" y2="' + (i * H + base) + '"/><text class="lane" x="0" y="' + (i * H + 16) + '">' + esc(l[1]) + "</text>";
+      });
+      var used = {};
+      dots = [];
+      items.slice().reverse().forEach(function (t, n) {
+        var k = LANE_OF[t.type], li = LANES.map(function (l) { return l[0]; }).indexOf(k), key = k + t.date;
+        used[key] = (used[key] || 0) + 1;
+        var cx = x(months(t.date)), cy = li * H + base - (used[key] - 1) * (2 * r + 3);
+        dots.push({ t: t, x: cx, y: cy, r: r });
+        svg += '<a href="#tl-' + t.i + '" data-i="' + t.i + '" class="dot lane-' + k + (t.upcoming ? " upcoming" : "") + '" aria-label="' + esc(fmtMonth(t.date) + ", " + TYPES[t.type] + ": " + t.title) + '">' +
+          '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '"' + (animate && !calm ? ' class="pop" style="animation-delay:' + n * 30 + 'ms"' : "") + "/></a>";
+      });
+      plot.innerHTML = svg + "</svg>";
+      dots.forEach(function (d) { d.el = plot.querySelector('[data-i="' + d.t.i + '"]'); });
+      paint();
+    }
+    function on(d) { return lane === "all" || LANE_OF[d.t.type] === lane; }
+    function paint() { dots.forEach(function (d) { d.el.classList.toggle("off", !on(d)); d.el.setAttribute("tabindex", on(d) ? "0" : "-1"); }); }
+    function show(d) {
+      if (hot === d) return;
+      if (hot) hot.el.classList.remove("hot");
+      hot = d;
+      tip.hidden = !d;
+      plot.style.cursor = d ? "pointer" : "";
+      if (!d) return;
+      d.el.classList.add("hot");
+      tip.children[0].textContent = d.t.title;
+      tip.children[1].textContent = fmtMonth(d.t.date) + " · " + TYPES[d.t.type] + (d.t.upcoming ? " · Forthcoming" : "");
+      var half = tip.offsetWidth / 2;
+      tip.style.left = Math.max(half, Math.min(plot.clientWidth - half, d.x)) + plot.offsetLeft + "px";
+      tip.style.top = d.y - d.r - 8 + plot.offsetTop + "px";
+    }
+    function nearest(e) {
+      var b = plot.getBoundingClientRect(), best = null, bd = 28;
+      dots.filter(on).forEach(function (d) { var q = Math.hypot(e.clientX - b.left - d.x, e.clientY - b.top - d.y); if (q < bd) { bd = q; best = d; } });
+      return best;
+    }
+    function jump(d) {
+      var el = $("tl-" + d.t.i);
+      el.classList.add("in");
+      el.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "center" });
+      entries.forEach(function (n) { n.classList.remove("flash"); });
+      void el.offsetWidth;
+      el.classList.add("flash");
+      var link = el.querySelector("h3 a");
+      if (link) link.focus({ preventScroll: true });
+    }
+    plot.addEventListener("pointermove", function (e) { show(nearest(e)); });
+    plot.addEventListener("pointerleave", function () { show(null); });
+    plot.addEventListener("focusin", function (e) {
+      var a = e.target.closest(".dot");
+      if (a) show(dots.filter(function (d) { return d.el === a; })[0]);
+    });
+    plot.addEventListener("focusout", function () { show(null); });
+    plot.addEventListener("click", function (e) {
+      e.preventDefault();
+      var a = e.target.closest(".dot");
+      var d = e.detail === 0 && a ? dots.filter(function (d) { return d.el === a; })[0] : nearest(e);
+      if (d) { show(null); jump(d); }
+    });
+    draw(true);
+    var width = plot.clientWidth;
+    window.addEventListener("resize", function () { if (plot.clientWidth !== width) { width = plot.clientWidth; show(null); draw(false); } progress(); });
+
+    /* Filters apply to the map and the list */
+    var bar = $("tlFilter");
+    bar.innerHTML = [["all", "All"]].concat(LANES).map(function (l) {
+      var n = l[0] === "all" ? items.length : items.filter(function (t) { return LANE_OF[t.type] === l[0]; }).length;
+      return '<button type="button" class="chip" data-lane="' + l[0] + '" aria-pressed="' + (l[0] === "all") + '">' + esc(l[1]) + " " + n + "</button>";
+    }).join("");
+    bar.addEventListener("click", function (e) {
+      var b = e.target.closest(".chip");
+      if (!b) return;
+      lane = b.getAttribute("data-lane");
+      [].forEach.call(bar.children, function (c) { c.setAttribute("aria-pressed", String(c === b)); });
+      entries.forEach(function (li) { li.hidden = lane !== "all" && li.getAttribute("data-lane") !== lane; });
+      [].forEach.call(document.querySelectorAll(".tl-year"), function (s) { s.hidden = !s.querySelector("li:not([hidden])"); });
+      paint();
+      progress();
+    });
+
+    /* Entries fade in, and the line fills, as you scroll */
+    if (!calm && "IntersectionObserver" in window) {
+      $("timeline").classList.add("reveal");
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+      }, { rootMargin: "0px 0px -6% 0px" });
+      entries.forEach(function (li) { io.observe(li); });
+    }
+    var lists = [].slice.call(document.querySelectorAll(".tl"));
+    function progress() {
+      var mid = window.innerHeight * 0.6;
+      var end = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      lists.forEach(function (l) {
+        var b = l.getBoundingClientRect();
+        l.style.setProperty("--p", end ? 1 : b.height ? Math.max(0, Math.min(1, (mid - b.top) / b.height)) : 0);
+      });
+    }
+    window.addEventListener("scroll", progress, { passive: true });
+    progress();
+
+    /* Enlarged figures */
+    var box = $("lightbox");
+    $("timeline").addEventListener("click", function (e) {
+      var f = e.target.closest(".tl-fig");
+      if (!f) return;
+      var from = f.querySelector("img"), to = box.querySelector("img");
+      to.src = from.src;
+      to.alt = from.alt;
+      box.showModal();
+    });
+    box.addEventListener("click", function (e) { if (e.target === box) box.close(); });
+    $("lightboxClose").addEventListener("click", function () { box.close(); });
   }
 
   /* ---------- Publications page ---------- */

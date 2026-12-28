@@ -8,7 +8,7 @@
   --border: #e6e1ec;
   --accent: #6f2a99;
   --accent-soft: #f1e8f8;
-  --coral: #d6435f;
+  --coral: #d6435f; --lane-paper: #6f2a99; --lane-data: #d6435f; --lane-mile: #0b8f83;
   --link: #5a2286;
   --badge-bg: #6f2a99;
   --badge-text: #ffffff;
@@ -27,7 +27,7 @@
     --border: #2e2a36;
     --accent: #c08ae8;
     --accent-soft: #2a2035;
-    --coral: #ff8399;
+    --coral: #ff8399; --lane-paper: #a868d8; --lane-data: #e65f78; --lane-mile: #1fa394;
     --link: #d2a8f2;
     --badge-bg: #3a2a4d;
     --badge-text: #ecdcfa;
@@ -42,7 +42,7 @@
   --border: #2e2a36;
   --accent: #c08ae8;
   --accent-soft: #2a2035;
-  --coral: #ff8399;
+  --coral: #ff8399; --lane-paper: #a868d8; --lane-data: #e65f78; --lane-mile: #1fa394;
   --link: #d2a8f2;
   --badge-bg: #3a2a4d;
   --badge-text: #ecdcfa;
@@ -141,17 +141,46 @@ section.block + section.block { border-top: 1px solid var(--border); }
 .tl-year h2 { font-size: 28px; color: var(--accent); line-height: 1; }
 .tl { list-style: none; margin: 0; padding: 0 0 20px 28px; border-left: 2px solid var(--border); }
 .tl li { position: relative; padding-bottom: 26px; }
-.tl li::before { content: ""; position: absolute; left: -36px; top: 5px; width: 14px; height: 14px; box-sizing: border-box; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); }
-.tl .tl-dataset::before, .tl .tl-model::before { border-color: var(--coral); }
-.tl .tl-milestone::before { background: var(--accent); }
+.tl li::before { content: ""; position: absolute; z-index: 1; left: -36px; top: 5px; width: 14px; height: 14px; box-sizing: border-box; border-radius: 50%; background: var(--bg); border: 3px solid var(--c); }
+.tl li.tl-milestone::before { background: var(--c); }
+.lane-paper { --c: var(--lane-paper); }
+.lane-data { --c: var(--lane-data); }
+.lane-mile { --c: var(--lane-mile); }
+.tl { position: relative; }
+.tl::before { content: ""; position: absolute; left: -2px; top: 0; width: 2px; height: 100%; background: var(--accent); transform: scaleY(var(--p, 0)); transform-origin: top; }
+.tl li[hidden], .tl-year[hidden] { display: none !important; }
+.reveal .tl li { opacity: 0; transform: translateY(18px); transition: opacity .5s ease, transform .5s ease; }
+.reveal .tl li.in { opacity: 1; transform: none; }
+.tl li.flash .tl-body { animation: tl-flash 1.8s ease-out; border-radius: 8px; }
+@keyframes tl-flash { 0%, 40% { background: var(--accent-soft); box-shadow: 0 0 0 8px var(--accent-soft); } 100% { background: transparent; box-shadow: 0 0 0 8px transparent; } }
+.tl-map { position: relative; margin: 20px 0 44px; padding: 20px 24px 14px; border: 1px solid var(--border); border-radius: 12px; }
+.tl-map svg { display: block; overflow: visible; }
+.tl-map .grid, .tl-map .rail { stroke: var(--border); stroke-width: 1; }
+.tl-map text { font-family: var(--sans); font-size: 13px; fill: var(--muted); }
+.tl-map .lane { fill: var(--text); font-weight: 600; paint-order: stroke; stroke: var(--bg); stroke-width: 6px; }
+.tl-map .dot { outline: none; transition: opacity .25s; }
+.tl-map .dot circle { fill: var(--c); stroke: var(--bg); stroke-width: 2; transform-box: fill-box; transform-origin: center; transition: transform .15s; }
+.tl-map .dot.upcoming circle { fill: var(--bg); stroke: var(--c); stroke-width: 3; }
+.tl-map .dot.hot circle { transform: scale(1.5); }
+.tl-map .dot:focus-visible circle { stroke: var(--text); }
+.tl-map .dot.off { opacity: .12; pointer-events: none; }
+.tl-map .pop { animation: tl-pop .4s backwards cubic-bezier(.3, 1.6, .6, 1); }
+@keyframes tl-pop { from { transform: scale(0); } }
+.tl-map figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; }
+.tl-tip { position: absolute; z-index: 2; transform: translate(-50%, -100%); pointer-events: none; width: max-content; max-width: 250px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); box-shadow: 0 4px 18px rgba(20, 10, 40, .18); font-size: 13px; line-height: 1.4; }
+.tl-tip b, .tl-tip span { display: block; }
+.tl-tip span { color: var(--muted); }
+.lightbox { border: 0; border-radius: 12px; padding: 16px; background: #fff; width: min(900px, 92vw); max-width: none; }
+.lightbox::backdrop { background: rgba(15, 8, 25, .72); }
+.lightbox img { width: 100%; max-height: 78vh; object-fit: contain; }
+.lightbox .chip { display: block; margin: 0 0 12px auto; background: #fff; color: #1c1a21; border-color: #ccc; }
 .tl-meta { display: flex; gap: 10px; font-size: 14px; color: var(--muted); }
-.tl-meta span { color: var(--accent); font-weight: 600; }
-.tl-dataset .tl-meta span, .tl-model .tl-meta span { color: var(--coral); }
+.tl-meta span { color: var(--text); font-weight: 600; }
 .tl h3 { font-size: 18px; margin-top: 2px; }
 .tl p { margin: 2px 0 0; color: var(--muted); font-size: 15px; }
 .tl .has-visual { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 28px; align-items: start; }
-.tl-fig { display: grid; place-items: center; background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 8px; }
-.tl-fig:hover { border-color: var(--accent); }
+.tl-fig { cursor: zoom-in; width: 100%; font: inherit; transition: transform .2s, border-color .2s; display: grid; place-items: center; background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 8px; }
+.tl-fig:hover { border-color: var(--accent); transform: scale(1.02); }
 .tl-fig img { max-height: 170px; width: auto; border-radius: 4px; }
 .tl-photos, .tl-logos { display: flex; gap: 12px; }
 .tl-photos img { border-radius: 50%; object-fit: cover; }
@@ -279,6 +308,7 @@ pre {
   .tl-year { grid-template-columns: 1fr; gap: 16px; }
   .tl { margin-left: 6px; padding-left: 24px; }
   .tl li::before { left: -32px; }
+  .tl-map { padding: 16px 14px 12px; }
   .tl .has-visual { grid-template-columns: 1fr; gap: 10px; }
   .tl-fig img { max-height: 220px; }
   .person, .lab { flex-direction: column; }
@@ -286,3 +316,4 @@ pre {
   .collab-all { columns: 2; column-gap: 20px; }
   .page-title h1 { font-size: 32px; }
 }
+@media (prefers-reduced-motion: reduce) { .tl-map *, .tl li, .tl li .tl-body, .tl-fig { animation: none !important; transition: none !important; } }
