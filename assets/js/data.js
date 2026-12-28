@@ -380,6 +380,30 @@ window.SITE = {
     { id: "mms_azb", repo: "shayanbali/mms_azb", base: "MMS-1B-All (wav2vec2, CTC)", variant: "azb", downloads: 644 },
   ],
 
+  // Timeline page, newest first. type: paper | dataset | model | milestone
+  timeline: [
+    { date: "2026-11", type: "dataset", title: "Symphony-Bias", text: "Multimodal gender-bias benchmark released. The paper will appear in Findings of EACL 2027.", url: "https://huggingface.co/datasets/yoyo-research-group/symphony-bias" },
+    { date: "2026-09", type: "paper", title: "Preserving the Iranian Turkic Language", text: "South Azerbaijani speech recognition, at Interspeech 2026 in Sydney.", url: "publications.html#azb" },
+    { date: "2026-09", type: "paper", title: "Last Translation Benchmark", text: "Community effort with 300+ authors, on arXiv.", url: "publications.html#ltb" },
+    { date: "2026-08", type: "dataset", title: "Persian Riddles", text: "1,065 Persian riddles with answers.", url: "https://huggingface.co/datasets/yoyo-research-group/Persian_Riddles" },
+    { date: "2026-07", type: "paper", title: "Symphony of Bias", text: "Gender associations with musical instruments in multimodal LLMs, on arXiv.", url: "publications.html#symphony" },
+    { date: "2026-06", type: "dataset", title: "South Azerbaijani ASR", text: "Speech corpus released, with seven fine-tuned Whisper models.", url: "https://huggingface.co/datasets/yoyo-research-group/south-azerbaijani-asr" },
+    { date: "2026-04", type: "paper", title: "Mapping Movies", text: "Aphasia-friendly video, in the CHI 2026 Extended Abstracts.", url: "publications.html#mapping" },
+    { date: "2026-03", type: "paper", title: "Detecting Subtle Biases", text: "At EACL 2026 in Rabat.", url: "publications.html#subtle" },
+    { date: "2026-03", type: "dataset", title: "PBBQ", text: "Persian bias benchmark released. The paper is in LREC 2026.", url: "https://huggingface.co/datasets/yoyo-research-group/PBBQ" },
+    { date: "2026-03", type: "model", title: "MMS for South Azerbaijani", text: "Fine-tuned MMS-1B speech recognition model released.", url: "https://huggingface.co/shayanbali/mms_azb" },
+    { date: "2026-02", type: "paper", title: "KNIGHT", text: "Multiple-choice question generation from knowledge graphs, accepted at CPAL 2026.", url: "publications.html#knight" },
+    { date: "2026-01", type: "milestone", title: "YoYo Research Group launches on Hugging Face", text: "Our first release is the Detecting Subtle Biases dataset.", url: "https://huggingface.co/yoyo-research-group" },
+    { date: "2025-12", type: "paper", title: "MELAC", text: "Evaluating LLMs on Persian language and culture, at IJCNLP-AACL 2025.", url: "publications.html#melac" },
+    { date: "2025-09", type: "paper", title: "PerHalluEval", text: "Persian hallucination benchmark, on arXiv.", url: "publications.html#perhallu" },
+    { date: "2025-05", type: "paper", title: "PahGen", text: "Generating ancient Pahlavi text, at LoResMT @ NAACL 2025 in Albuquerque.", url: "publications.html#pahgen" },
+    { date: "2025-01", type: "paper", title: "Persian in a Court", text: "Benchmarking vision-language models in Persian, at EvalMG @ COLING 2025 in Abu Dhabi.", url: "publications.html#court" },
+    { date: "2025-01", type: "paper", title: "DadmaTools v2", text: "Persian NLP toolkit, at AbjadNLP 2025 in Abu Dhabi.", url: "publications.html#dadmatools" },
+    { date: "2024-12", type: "dataset", title: "Five Persian multimodal datasets", text: "Released with the NLP Lab at Amirkabir University of Technology.", url: "resources.html#aut-nlp" },
+    { date: "2024-10", type: "paper", title: "SynTran-fa", text: "Comprehensive answers for Farsi question answering, on Preprints.org.", url: "publications.html#syntran" },
+    { date: "2024-06", type: "paper", title: "RFBES", text: "Detecting AI-generated text, at SemEval-2024 in Mexico City.", url: "publications.html#rfbes" },
+  ],
+
   news: [
     { date: "2026-11", text: "<b>Symphony of Bias</b> will appear in Findings of EACL 2027. The <a href=\"https://huggingface.co/datasets/yoyo-research-group/symphony-bias\">Symphony-Bias</a> benchmark is now on Hugging Face." },
     { date: "2026-09", text: "Our South Azerbaijani ASR paper is at <b>Interspeech 2026</b> in Sydney." },

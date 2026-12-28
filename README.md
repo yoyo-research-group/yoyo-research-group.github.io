@@ -1,10 +1,10 @@
 # YoYo Research Group website
 
-A static academic site: Home (about, research themes, news, selected papers), Publications (search + topic filters), Datasets & Models, and People. No build step.
+A static academic site: Home (about, research themes, news, selected papers), Publications (search + topic filters), Datasets & Models, People, and Timeline. No build step.
 
 ## Editing
 
-All content lives in `assets/js/data.js`: publications, news, people, collaborators, datasets and models. Edit that file and every page updates.
+All content lives in `assets/js/data.js`: publications, news, timeline, people, collaborators, datasets and models. Edit that file and every page updates.
 
 - Group members' names (the `short` field under `people`) are underlined automatically in author lists.
 - Add `*` after an author name to mark equal contribution.

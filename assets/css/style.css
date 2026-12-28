@@ -136,6 +136,20 @@ section.block + section.block { border-top: 1px solid var(--border); }
 .linkbtn { background: none; border: 0; padding: 0; margin-top: 12px; color: var(--link); font: inherit; font-weight: 500; font-size: 15px; cursor: pointer; }
 .linkbtn:hover { text-decoration: underline; text-underline-offset: 3px; }
 
+/* Timeline */
+.tl-year { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 24px; }
+.tl-year h2 { font-size: 28px; color: var(--accent); line-height: 1; }
+.tl { list-style: none; margin: 0; padding: 0 0 20px 28px; border-left: 2px solid var(--border); }
+.tl li { position: relative; padding-bottom: 26px; }
+.tl li::before { content: ""; position: absolute; left: -36px; top: 5px; width: 14px; height: 14px; box-sizing: border-box; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); }
+.tl .tl-dataset::before, .tl .tl-model::before { border-color: var(--coral); }
+.tl .tl-milestone::before { background: var(--accent); }
+.tl-meta { display: flex; gap: 10px; font-size: 14px; color: var(--muted); }
+.tl-meta span { color: var(--accent); font-weight: 600; }
+.tl-dataset .tl-meta span, .tl-model .tl-meta span { color: var(--coral); }
+.tl h3 { font-size: 18px; margin-top: 2px; }
+.tl p { margin: 2px 0 0; color: var(--muted); font-size: 15px; }
+
 /* Publications */
 .pub-tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 24px 0 8px; }
 .search {
@@ -255,6 +269,9 @@ pre {
   .pub { grid-template-columns: 1fr; gap: 8px; }
   .badge { justify-self: start; }
   .news li { grid-template-columns: 1fr; gap: 0; }
+  .tl-year { grid-template-columns: 1fr; gap: 16px; }
+  .tl { margin-left: 6px; padding-left: 24px; }
+  .tl li::before { left: -32px; }
   .person, .lab { flex-direction: column; }
   .collab { columns: 1; }
   .collab-all { columns: 2; column-gap: 20px; }

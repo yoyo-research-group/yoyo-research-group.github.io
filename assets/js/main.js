@@ -46,6 +46,7 @@
     ["publications", "publications.html", "Publications"],
     ["resources", "resources.html", "Datasets & Models"],
     ["people", "people.html", "People"],
+    ["timeline", "timeline.html", "Timeline"],
   ];
   var header = document.createElement("header");
   header.className = "site-header";
@@ -167,6 +168,23 @@
 
     var selected = ["symphony", "azb", "subtle", "pbbq"];
     $("selected").innerHTML = selected.map(pubById).filter(Boolean).map(pubHTML).join("");
+  }
+
+  /* ---------- Timeline page ---------- */
+  if (page === "timeline") {
+    var TYPES = { paper: "Paper", dataset: "Dataset", model: "Model", milestone: "Milestone" };
+    var years = [];
+    (S.timeline || []).forEach(function (t) {
+      var y = t.date.slice(0, 4);
+      if (!years.length || years[years.length - 1].y !== y) years.push({ y: y, items: [] });
+      years[years.length - 1].items.push(t);
+    });
+    $("timeline").innerHTML = years.map(function (g) {
+      return '<section class="tl-year"><h2>' + g.y + '</h2><ol class="tl">' + g.items.map(function (t) {
+        return '<li class="tl-' + esc(t.type) + '"><div class="tl-meta"><time datetime="' + t.date + '">' + fmtMonth(t.date) + "</time><span>" + TYPES[t.type] + "</span></div>" +
+          '<h3><a href="' + esc(t.url) + '"' + ext(t.url) + ">" + esc(t.title) + "</a></h3><p>" + esc(t.text) + "</p></li>";
+      }).join("") + "</ol></section>";
+    }).join("");
   }
 
   /* ---------- Publications page ---------- */
