@@ -182,7 +182,8 @@
     $("timeline").innerHTML = years.map(function (g) {
       return '<section class="tl-year"><h2>' + g.y + '</h2><ol class="tl">' + g.items.map(function (t) {
         return '<li class="tl-' + esc(t.type) + '"><div class="tl-meta"><time datetime="' + t.date + '">' + fmtMonth(t.date) + "</time><span>" + TYPES[t.type] + "</span></div>" +
-          '<h3><a href="' + esc(t.url) + '"' + ext(t.url) + ">" + esc(t.title) + "</a></h3><p>" + esc(t.text) + "</p></li>";
+          "<h3>" + (t.url ? '<a href="' + esc(t.url) + '"' + ext(t.url) + ">" + esc(t.title) + "</a>" : esc(t.title)) + "</h3>" +
+          (t.text ? "<p>" + esc(t.text) + "</p>" : "") + "</li>";
       }).join("") + "</ol></section>";
     }).join("");
   }

@@ -393,7 +393,7 @@ window.SITE = {
     { date: "2026-03", type: "dataset", title: "PBBQ", text: "Persian bias benchmark released. The paper is in LREC 2026.", url: "https://huggingface.co/datasets/yoyo-research-group/PBBQ" },
     { date: "2026-03", type: "model", title: "MMS for South Azerbaijani", text: "Fine-tuned MMS-1B speech recognition model released.", url: "https://huggingface.co/shayanbali/mms_azb" },
     { date: "2026-02", type: "paper", title: "KNIGHT", text: "Multiple-choice question generation from knowledge graphs, accepted at CPAL 2026.", url: "publications.html#knight" },
-    { date: "2026-01", type: "milestone", title: "YoYo Research Group launches on Hugging Face", text: "Our first release is the Detecting Subtle Biases dataset.", url: "https://huggingface.co/yoyo-research-group" },
+    { date: "2026-01", type: "milestone", title: "YoYo Research Group joins Hugging Face", text: "Our first release there is the Detecting Subtle Biases dataset.", url: "https://huggingface.co/yoyo-research-group" },
     { date: "2025-12", type: "paper", title: "MELAC", text: "Evaluating LLMs on Persian language and culture, at IJCNLP-AACL 2025.", url: "publications.html#melac" },
     { date: "2025-09", type: "paper", title: "PerHalluEval", text: "Persian hallucination benchmark, on arXiv.", url: "publications.html#perhallu" },
     { date: "2025-05", type: "paper", title: "PahGen", text: "Generating ancient Pahlavi text, at LoResMT @ NAACL 2025 in Albuquerque.", url: "publications.html#pahgen" },
@@ -401,7 +401,8 @@ window.SITE = {
     { date: "2025-01", type: "paper", title: "DadmaTools v2", text: "Persian NLP toolkit, at AbjadNLP 2025 in Abu Dhabi.", url: "publications.html#dadmatools" },
     { date: "2024-12", type: "dataset", title: "Five Persian multimodal datasets", text: "Released with the NLP Lab at Amirkabir University of Technology.", url: "resources.html#aut-nlp" },
     { date: "2024-10", type: "paper", title: "SynTran-fa", text: "Comprehensive answers for Farsi question answering, on Preprints.org.", url: "publications.html#syntran" },
-    { date: "2024-06", type: "paper", title: "RFBES", text: "Detecting AI-generated text, at SemEval-2024 in Mexico City.", url: "publications.html#rfbes" },
+    { date: "2024-06", type: "paper", title: "RFBES", text: "Our first publication: detecting AI-generated text, at SemEval-2024 in Mexico City.", url: "publications.html#rfbes" },
+    { date: "2023-08", type: "milestone", title: "YoYo Research Group is founded", text: "" },
   ],
 
   news: [
@@ -414,7 +415,7 @@ window.SITE = {
     { date: "2026-03", text: "<b>PBBQ</b> accepted at LREC 2026; the dataset is <a href=\"https://huggingface.co/datasets/yoyo-research-group/PBBQ\">available on Hugging Face</a>." },
     { date: "2026-03", text: "<b>Detecting Subtle Biases</b> published at EACL 2026." },
     { date: "2026-02", text: "<b>KNIGHT</b> accepted at CPAL 2026." },
-    { date: "2026-01", text: "YoYo Research Group launches on <a href=\"https://huggingface.co/yoyo-research-group\">Hugging Face</a>." },
+    { date: "2026-01", text: "YoYo Research Group joins <a href=\"https://huggingface.co/yoyo-research-group\">Hugging Face</a>." },
     { date: "2025-12", text: "<b>MELAC</b> published at IJCNLP-AACL 2025." },
   ],
 };
