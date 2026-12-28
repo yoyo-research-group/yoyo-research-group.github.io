@@ -149,6 +149,13 @@ section.block + section.block { border-top: 1px solid var(--border); }
 .tl-dataset .tl-meta span, .tl-model .tl-meta span { color: var(--coral); }
 .tl h3 { font-size: 18px; margin-top: 2px; }
 .tl p { margin: 2px 0 0; color: var(--muted); font-size: 15px; }
+.tl .has-visual { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 28px; align-items: start; }
+.tl-fig { display: grid; place-items: center; background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 8px; }
+.tl-fig:hover { border-color: var(--accent); }
+.tl-fig img { max-height: 170px; width: auto; border-radius: 4px; }
+.tl-photos, .tl-logos { display: flex; gap: 12px; }
+.tl-photos img { border-radius: 50%; object-fit: cover; }
+.tl-logos img { border-radius: 10px; border: 1px solid var(--border); background: #fff; }
 
 /* Publications */
 .pub-tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 24px 0 8px; }
@@ -272,6 +279,8 @@ pre {
   .tl-year { grid-template-columns: 1fr; gap: 16px; }
   .tl { margin-left: 6px; padding-left: 24px; }
   .tl li::before { left: -32px; }
+  .tl .has-visual { grid-template-columns: 1fr; gap: 10px; }
+  .tl-fig img { max-height: 220px; }
   .person, .lab { flex-direction: column; }
   .collab { columns: 1; }
   .collab-all { columns: 2; column-gap: 20px; }

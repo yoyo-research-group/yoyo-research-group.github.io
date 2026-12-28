@@ -4,7 +4,7 @@ A static academic site: Home (about, research themes, news, selected papers), Pu
 
 ## Editing
 
-All content lives in `assets/js/data.js`: publications, news, timeline, people, collaborators, datasets and models. Edit that file and every page updates.
+All content lives in `assets/js/data.js`: publications, news, timeline, people, collaborators, datasets and models. Edit that file and every page updates. Timeline figures live in `assets/img/fig-*.webp`.
 
 - Group members' names (the `short` field under `people`) are underlined automatically in author lists.
 - Add `*` after an author name to mark equal contribution.

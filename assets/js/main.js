@@ -119,6 +119,7 @@
       "<div><h3>" + esc(c.name) + "</h3><p>" + esc(c.text) + "</p>" +
       '<div class="plinks"><a href="' + esc(c.hf) + '" target="_blank" rel="noopener">' + esc(c.short) + " on Hugging Face</a>" +
       (withResourcesLink ? '<a href="resources.html#' + esc(c.id) + '">Shared datasets</a>' : "") +
+      (c.links || []).map(function (l) { return '<a href="' + esc(l[1]) + '"' + ext(l[1]) + ">" + esc(l[0]) + "</a>"; }).join("") +
       "</div>" + (papers && withResourcesLink ? '<div class="lab-papers">Joint papers: ' + papers + "</div>" : "") +
       "</div></article>"
     );
@@ -172,7 +173,7 @@
 
   /* ---------- Timeline page ---------- */
   if (page === "timeline") {
-    var TYPES = { paper: "Paper", dataset: "Dataset", model: "Model", milestone: "Milestone" };
+    var TYPES = { paper: "Paper", dataset: "Dataset", model: "Model", collaboration: "Collaboration", milestone: "Milestone" };
     var years = [];
     (S.timeline || []).forEach(function (t) {
       var y = t.date.slice(0, 4);
@@ -181,9 +182,15 @@
     });
     $("timeline").innerHTML = years.map(function (g) {
       return '<section class="tl-year"><h2>' + g.y + '</h2><ol class="tl">' + g.items.map(function (t) {
-        return '<li class="tl-' + esc(t.type) + '"><div class="tl-meta"><time datetime="' + t.date + '">' + fmtMonth(t.date) + "</time><span>" + TYPES[t.type] + "</span></div>" +
+        var pics = function (list, cls) {
+          return list ? '<div class="' + cls + '">' + list.map(function (p) { return '<img src="' + esc(p[0]) + '" alt="' + esc(p[1]) + '" title="' + esc(p[1]) + '" width="64" height="64" loading="lazy">'; }).join("") + "</div>" : "";
+        };
+        var visual = t.img
+          ? '<a class="tl-fig" href="' + esc(t.url) + '"' + ext(t.url) + '><img src="' + esc(t.img) + '" alt="' + esc(t.alt || t.title) + '" loading="lazy"></a>'
+          : pics(t.photos, "tl-photos") + pics(t.logos, "tl-logos");
+        return '<li class="tl-' + esc(t.type) + (visual ? " has-visual" : "") + '"><div class="tl-body"><div class="tl-meta"><time datetime="' + t.date + '">' + fmtMonth(t.date) + "</time><span>" + TYPES[t.type] + "</span></div>" +
           "<h3>" + (t.url ? '<a href="' + esc(t.url) + '"' + ext(t.url) + ">" + esc(t.title) + "</a>" : esc(t.title)) + "</h3>" +
-          (t.text ? "<p>" + esc(t.text) + "</p>" : "") + "</li>";
+          (t.text ? "<p>" + esc(t.text) + "</p>" : "") + "</div>" + visual + "</li>";
       }).join("") + "</ol></section>";
     }).join("");
   }
