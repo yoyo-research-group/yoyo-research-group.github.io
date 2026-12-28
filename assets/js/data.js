@@ -14,7 +14,7 @@ window.SITE = {
   contact: "yoyoresearchgroup@gmail.com",
 
   about:
-    "We study how large language and multimodal models behave across languages, cultures and communities that mainstream benchmarks tend to miss. Our work spans social bias and fairness, evaluation of LLMs for Persian and the wider Iranian language family, speech technology for low-resource languages, and accessible, human-centred AI. We release our datasets and models openly on Hugging Face.",
+    "We study how large language and multimodal models behave across languages, cultures and communities that mainstream benchmarks tend to miss. Our work spans social bias and fairness, evaluation of LLMs, speech technology for low-resource languages, and accessible, human-centred AI. We release our datasets and models openly on Hugging Face.",
 
   themes: [
     {
