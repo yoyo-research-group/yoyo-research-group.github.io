@@ -206,7 +206,7 @@ window.SITE = {
       badge: "CHI 2026",
       year: 2026,
       topics: ["hci"],
-      links: {},
+      links: { Paper: "https://doi.org/10.1145/3772363.3798702" },
     },
     {
       id: "subtle",
@@ -217,6 +217,7 @@ window.SITE = {
       year: 2026,
       topics: ["bias"],
       links: {
+        Paper: "https://aclanthology.org/2026.eacl-long.345/",
         Dataset: "https://huggingface.co/datasets/yoyo-research-group/detecting-Subtle-biases-dataset",
       },
     },
@@ -284,7 +285,7 @@ window.SITE = {
       badge: "NAACL WS",
       year: 2025,
       topics: ["speech", "persian"],
-      links: {},
+      links: { Paper: "https://aclanthology.org/2025.loresmt-1.16/" },
     },
     {
       id: "dadmatools",
@@ -294,7 +295,7 @@ window.SITE = {
       badge: "Workshop",
       year: 2025,
       topics: ["tools", "persian"],
-      links: {},
+      links: { Paper: "https://aclanthology.org/2025.abjadnlp-1.5/" },
     },
     {
       id: "rfbes",
@@ -304,17 +305,17 @@ window.SITE = {
       badge: "SemEval",
       year: 2024,
       topics: ["eval"],
-      links: {},
+      links: { Paper: "https://aclanthology.org/2024.semeval-1.69/" },
     },
     {
       id: "syntran",
       title: "SynTran-fa: Generating Comprehensive Answers for Farsi QA Pairs via Syntactic Transformation",
       authors: ["F. Farsi", "S. Sabouri", "K. Kashfipour", "S. Gooran", "H. Sameti", "E. Asgari"],
-      venue: "",
-      badge: "2024",
+      venue: "Preprints.org preprint 202410.1684",
+      badge: "Preprint",
       year: 2024,
       topics: ["persian", "tools"],
-      links: {},
+      links: { Paper: "https://doi.org/10.20944/preprints202410.1684.v1" },
     },
   ],
 
