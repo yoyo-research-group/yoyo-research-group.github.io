@@ -188,7 +188,7 @@
         var visual = t.img
           ? '<a class="tl-fig" href="' + esc(t.url) + '"' + ext(t.url) + '><img src="' + esc(t.img) + '" alt="' + esc(t.alt || t.title) + '" loading="lazy"></a>'
           : pics(t.photos, "tl-photos") + pics(t.logos, "tl-logos");
-        return '<li class="tl-' + esc(t.type) + (visual ? " has-visual" : "") + '"><div class="tl-body"><div class="tl-meta"><time datetime="' + t.date + '">' + fmtMonth(t.date) + "</time><span>" + TYPES[t.type] + "</span></div>" +
+        return '<li class="tl-' + esc(t.type) + (visual ? " has-visual" : "") + '"><div class="tl-body"><div class="tl-meta"><time datetime="' + t.date + '">' + fmtMonth(t.date) + "</time><span>" + TYPES[t.type] + (t.upcoming ? " · Forthcoming" : "") + "</span></div>" +
           "<h3>" + (t.url ? '<a href="' + esc(t.url) + '"' + ext(t.url) + ">" + esc(t.title) + "</a>" : esc(t.title)) + "</h3>" +
           (t.text ? "<p>" + esc(t.text) + "</p>" : "") + "</div>" + visual + "</li>";
       }).join("") + "</ol></section>";

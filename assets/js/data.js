@@ -174,7 +174,7 @@ window.SITE = {
       authors: ["F. Farsi", "S. Bali", "M. Heydari Rad", "N. Heidary", "D. Rooein"],
       venue: "Findings of the Association for Computational Linguistics: EACL 2027",
       badge: "EACL 2027",
-      year: 2026,
+      year: 2027,
       topics: ["bias", "multimodal"],
       links: {
         arXiv: "https://arxiv.org/abs/2607.26355",
@@ -382,13 +382,14 @@ window.SITE = {
   ],
 
   // Timeline page, newest first. type: paper | dataset | model | collaboration | milestone
+  // upcoming: true adds a "Forthcoming" label; remove it once the paper is out
   // Optional visuals: img + alt (figure), photos (round portraits), logos
   timeline: [
-    { date: "2026-11", type: "dataset", title: "Symphony-Bias", text: "Multimodal gender-bias benchmark released. The paper will appear in Findings of EACL 2027.", url: "https://huggingface.co/datasets/yoyo-research-group/symphony-bias", img: "assets/img/fig-symphony.webp", alt: "Example from Symphony-Bias pairing a sentence with audio and a violin image" },
+    { date: "2027-03", type: "paper", upcoming: true, title: "Symphony of Bias", text: "Gender associations with musical instruments in multimodal LLMs. Accepted, and will appear in Findings of EACL 2027 in Athens.", url: "publications.html#symphony", img: "assets/img/fig-symphony.webp", alt: "Example from Symphony-Bias pairing a sentence with audio and a violin image" },
+    { date: "2026-11", type: "dataset", title: "Symphony-Bias", text: "Multimodal gender-bias benchmark released.", url: "https://huggingface.co/datasets/yoyo-research-group/symphony-bias" },
     { date: "2026-09", type: "paper", title: "Preserving the Iranian Turkic Language", text: "South Azerbaijani speech recognition, at Interspeech 2026 in Sydney.", url: "publications.html#azb" },
     { date: "2026-09", type: "paper", title: "Last Translation Benchmark", text: "Community effort with 300+ authors, on arXiv.", url: "publications.html#ltb" },
     { date: "2026-08", type: "dataset", title: "Persian Riddles", text: "1,065 Persian riddles with answers.", url: "https://huggingface.co/datasets/yoyo-research-group/Persian_Riddles" },
-    { date: "2026-07", type: "paper", title: "Symphony of Bias", text: "Gender associations with musical instruments in multimodal LLMs, on arXiv.", url: "publications.html#symphony" },
     { date: "2026-06", type: "dataset", title: "South Azerbaijani ASR", text: "Speech corpus released, with seven fine-tuned Whisper models.", url: "https://huggingface.co/datasets/yoyo-research-group/south-azerbaijani-asr" },
     { date: "2026-04", type: "paper", title: "Mapping Movies", text: "Aphasia-friendly video, in the CHI 2026 Extended Abstracts.", url: "publications.html#mapping" },
     { date: "2026-03", type: "paper", title: "Detecting Subtle Biases", text: "At EACL 2026 in Rabat.", url: "publications.html#subtle", img: "assets/img/fig-subtle.webp", alt: "Overview of the bias detection pipeline" },
