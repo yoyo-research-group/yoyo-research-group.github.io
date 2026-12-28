@@ -210,6 +210,7 @@ pre {
 .person .plinks { display: flex; gap: 14px; font-size: 14px; font-weight: 500; }
 .collab { columns: 2; column-gap: 40px; list-style: none; padding: 0; margin: 0; }
 .collab li { break-inside: avoid; padding: 6px 0; border-bottom: 1px dashed var(--border); }
+.collab-all { columns: 3; font-size: 15px; }
 .collab span { color: var(--muted); font-size: 14px; }
 
 .callout { border-left: 3px solid var(--coral); background: var(--surface); padding: 18px 22px; border-radius: 0 10px 10px 0; }
@@ -256,5 +257,6 @@ pre {
   .news li { grid-template-columns: 1fr; gap: 0; }
   .person, .lab { flex-direction: column; }
   .collab { columns: 1; }
+  .collab-all { columns: 2; column-gap: 20px; }
   .page-title h1 { font-size: 32px; }
 }

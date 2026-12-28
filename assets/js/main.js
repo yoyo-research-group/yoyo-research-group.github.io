@@ -313,6 +313,7 @@
     $("collab").innerHTML = S.collaborators.map(function (c) {
       return "<li>" + esc(c[0]) + (c[1] ? " <span>· " + esc(c[1]) + "</span>" : "") + "</li>";
     }).join("");
+    $("allCollab").innerHTML = (S.allCollaborators || []).map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("");
     $("join").innerHTML = S.contact
       ? 'Interested in collaborating? Email us at <a href="mailto:' + esc(S.contact) + '">' + esc(S.contact) + "</a>."
       : 'Interested in collaborating or using our resources? Reach us through our <a href="' + S.hf + '" target="_blank" rel="noopener">Hugging Face organization</a>.';
